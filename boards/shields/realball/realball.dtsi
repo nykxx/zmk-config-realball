@@ -23,7 +23,7 @@
     };
     realball_layout: physical_layout {
         compatible = "zmk,physical-layout";
-        display-name = "Realball v2";
+        display-name = "Realball";
         transform = <&realball_transform>;
         kscan = <&ec_scan>;
         keys = <

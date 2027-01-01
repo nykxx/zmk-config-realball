@@ -1,4 +1,4 @@
-# Realball v2 — XIAO nRF52840 Plus / ZMK
+# Realball — XIAO nRF52840 Plus / ZMK
 
 21キー×左右のEC電極、XIAO nRF52840 Plus、右手にはPAW3395を接続した構成に対応したFWです。　　
 ZMKのsplit構成で、**右手がcentral、左手がperipheral**です。PCとのUSB・Bluetooth接続、ZMK Studioは右手を使用します。
@@ -76,9 +76,9 @@ ZMKのsplit構成で、**右手がcentral、左手がperipheral**です。PCと�
 
 [ビルド](#ビルド)で生成した左右のUF2を使います。
 
-- `realball_v2_xiao_left.uf2` → 左手側に書き込む
-- `realball_v2_xiao_right.uf2` → 右手側に書き込む
-- `realball_v2_xiao_settings_reset.uf2` → ペアリング・保存設定の全消去が必要なときに両方に書き込む。その後、左右それぞれに通常のUF2を書き込み直す
+- `realball_xiao_left.uf2` → 左手側に書き込む
+- `realball_xiao_right.uf2` → 右手側に書き込む
+- `realball_xiao_settings_reset.uf2` → ペアリング・保存設定の全消去が必要なときに両方に書き込む。その後、左右それぞれに通常のUF2を書き込み直す
 
 ブートローダードライブを開いて、対応するUF2をコピーします。コピーが終わると自動で再起動します。WindowsやMacで書き込みに失敗したと表示されることがありますが、ドライブが消えて自動で再起動していれば成功しています。
 
@@ -107,11 +107,13 @@ XIAOのRESETを素早く2回押すと、ブートローダーに入ります。�
 
 ### PCとのBLE接続
 
+初回はPCのBluetooth設定で `Realball` を選び、右手側とペアリングします。
+
 左右間の無線が動いていて、PCとのペアリングに失敗するか接続直後に切れる場合は、PCとRealballの両方で対象の登録を消してからペアリングし直します。
 
-1. PCのBluetooth設定から `Realball v2` を削除します。
+1. PCのBluetooth設定から `Realball` を削除します。
 2. 初期キーマップでは、左右のSW20を押したまま左SW21を押すとEXTRAに入ります。左SW21だけを押したまま、**右中段の内側から2〜6番目（右SW8〜SW12）**で対象のプロファイル0〜4を選び、**中段の一番内側（右SW7）**でそのプロファイルの登録を消します。プロファイルを切り替えたことがなければ0を選びます。
-3. PCで `Realball v2` をペアリングします。USBを抜いて電池駆動で入力を確認します。USB給電しながら確認する場合は、EXTRAの**右上段の内側から3番目（右SW3）**でBLE出力を選びます。
+3. PCで `Realball` をペアリングします。USBを抜いて電池駆動で入力を確認します。USB給電しながら確認する場合は、EXTRAの**右上段の内側から3番目（右SW3）**でBLE出力を選びます。
 
 右手のビルドでは、一部のPC用Bluetoothアダプターとの互換性対策として2 Mbps PHYを無効にしています。再ペアリングしても切断される場合は、[ZMKの接続トラブルシューティング](https://zmk.dev/docs/troubleshooting/connection-issues)を参照してください。
 
