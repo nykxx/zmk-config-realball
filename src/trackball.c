@@ -7,13 +7,35 @@
 #include <errno.h>
 #include <paw3395/paw3395.h>
 #include <zephyr/device.h>
+#include <zephyr/init.h>
 #include <zephyr/kernel.h>
+#include <zmk/endpoints.h>
+#include <zmk/events/endpoint_changed.h>
 #if CONFIG_SETTINGS
 #include <string.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/settings/settings.h>
 LOG_MODULE_REGISTER(realball_trackball, LOG_LEVEL_INF);
 #endif
+
+/* USB給電中も、PCへの実際の出力先に合わせる。未接続時はBLEと同じ間隔。 */
+static int update_trackball_interval(void) {
+    bool usb = zmk_endpoint_get_selected().transport == ZMK_TRANSPORT_USB;
+    return paw3395_set_report_interval_ms(usb ? 1 : CONFIG_PAW3395_REPORT_INTERVAL_MS);
+}
+
+/* ZMKは起動時の出力先決定では変更イベントを発行しない。 */
+BUILD_ASSERT(CONFIG_APPLICATION_INIT_PRIORITY < 99);
+SYS_INIT(update_trackball_interval, APPLICATION, 99);
+
+static int trackball_endpoint_changed(const zmk_event_t *event) {
+    ARG_UNUSED(event);
+    update_trackball_interval();
+    return ZMK_EV_EVENT_BUBBLE;
+}
+
+ZMK_LISTENER(realball_trackball_endpoint, trackball_endpoint_changed);
+ZMK_SUBSCRIPTION(realball_trackball_endpoint, zmk_endpoint_changed);
 
 #define FLAG_X BIT(0)
 #define FLAG_Y BIT(1)

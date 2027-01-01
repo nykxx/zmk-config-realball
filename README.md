@@ -157,9 +157,13 @@ EXTRAの左上段は、外側から **ブートローダー / CPI− / CPI＋ / 
 
 `&rb_tb RB_SAVE` で右手のNVSに保存します。保存後1秒待ってから電源を切ってください。保存しない変更は再起動で戻ります。保存済み調整値がファイルより優先されるため、ファイルを変更した後は **初期値へ戻す → 設定保存** で反映します。スクロールモードのON/OFFは保存しません。
 
-PAW3395は相対X/Yを報告します。Realballの入力プロセッサは回転、X/Y反転の順に適用し、スクロール中はホイール用の方向と除数を適用します。精密モードの1/4はカーソル移動に適用します。回転・座標反転・スクロールのビルド時設定は `CONFIG_REALBALL_TRACKBALL_*`、CPI・低電力モード・報告間隔は `CONFIG_PAW3395_*` です。
+PAW3395は相対X/Yを報告します。Realballの入力プロセッサは回転、X/Y反転の順に適用し、スクロール中はホイール用の方向と除数を適用します。精密モードの1/4はカーソル移動に適用します。回転・座標反転・スクロールのビルド時設定は `CONFIG_REALBALL_TRACKBALL_*`、CPI・低電力モード・BLE出力時の報告間隔は `CONFIG_PAW3395_*` で設定します。
 
-調整キーの番号は [trackball.h](include/dt-bindings/realball/trackball.h) にあります。Studioの保存済みバインディングは behavior 名 `trackball_adjust` と引数番号0〜12で解決します。調整値はNVSの `realball/trackball` に8バイトで保存します。CPIキーは±200、回転キーは `(X,Y)→(Y,-X)` です。PAW3395は既定で低電力モード・1mm lift cutoff・最大約125Hzの報告間隔です。
+調整キーの番号は [trackball.h](include/dt-bindings/realball/trackball.h) にあります。Studioの保存済みバインディングは behavior 名 `trackball_adjust` と引数番号0〜12で解決します。調整値はNVSの `realball/trackball` に8バイトで保存します。CPIキーは±200、回転キーは `(X,Y)→(Y,-X)` です。
+
+PAW3395は低電力モードと1 mmのリフトカットオフを維持し、右手の出力先に合わせて読み取りと移動報告の間隔を自動で切り替えます。既定値は **USB出力時に1 ms、BLE出力時と未接続時に8 ms** です。USBで給電しながらBLEで操作する場合も8 msです。実際にPCが受け取る間隔は処理負荷やBLEの接続間隔によって変わります。
+
+USBとBLEの両方が接続されているときは、EXTRAの右SW2でUSB、右SW3でBLEを優先できます。
 
 ## ECの調整と電源
 
